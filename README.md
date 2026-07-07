@@ -70,7 +70,7 @@ Der Code dieses Repositories steht unter der [MIT-Lizenz](LICENSE). Der Text der
 
 Robert Peter — [info@rp-content.de](mailto:info@rp-content.de)
 
-Erstprüfer: Prof. Dr. Ingo Ginkel — [ingo.ginkel@hs-hannover.de](mailto:ingo.ginkel@hs-hannover.de)
+Erstprüfer: Prof. Dr. Ingo Ginkel — [ingo.ginkel@hs-hannover.de](mailto:ingo.ginkel@hs-hannover.de)<br>
 Zweitprüfer: Prof. Dr. Dennis Allerkamp — [dennis.allerkamp@hs-hannover.de](mailto:dennis.allerkamp@hs-hannover.de)
 
 Abteilung Informatik, Fakultät IV, [Hochschule Hannover — University of Applied Sciences and Arts](https://www.hs-hannover.de)
