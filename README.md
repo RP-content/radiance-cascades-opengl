@@ -2,7 +2,7 @@
 
 Ein eigenständiger 2D-Prototyp zur Berechnung globaler Beleuchtung in Echtzeit mittels **Radiance Cascades**, entwickelt in C++ und OpenGL im Rahmen einer Bachelorarbeit im Studiengang „Medien Design Informatik" an der [Hochschule Hannover — University of Applied Sciences and Arts](https://www.hs-hannover.de).
 
-![Testszene HighLightCount: hohe Lichtquellendichte um zwei Verdecker](media/images/high-light-count.png)
+![Testszene HighLightCount: hohe Lichtquellendichte um zwei Verdecker](docs/images/high-light-count.png)
 
 ## Über die Arbeit
 
@@ -22,7 +22,7 @@ Diese Bachelorarbeit arbeitet die theoretischen Grundlagen der Methode auf (Rend
 
 Der vollständige Quellcode des Prototyps liegt unter [`/code`](code). Die Implementierung umfasst neben der eigentlichen Radiance-Cascades-Logik (`RadianceCascades2D`) eine vollständige, kleine Deferred-Rendering-Pipeline mit Szenengraph, Editor-UI (Outliner, Details-Panel) und einem integrierten CPU/GPU-Profiler.
 
-![Editor-Oberfläche mit Viewport, Outliner, Details-Panel und Logger](media/images/editor-ui.png)
+![Editor-Oberfläche mit Viewport, Outliner, Details-Panel und Logger](docs/images/editor-ui.png)
 
 Alle verwendeten Drittbibliotheken liegen bereits vollständig im Repository unter [`/code/lib`](code/lib), sodass keine externen Downloads für den Build nötig sind. Das zugehörige `CMakeLists.txt` liegt direkt unter [`/code`](code).
 
