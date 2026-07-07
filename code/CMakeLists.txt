@@ -3,6 +3,10 @@ project(GI-RadianceCascade LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_SOURCE_DIR}/bin")
+if(MSVC)
+    add_compile_options(/utf-8)
+endif()
 
 # ========================
 # 1. System-Abhängigkeiten
@@ -88,24 +92,26 @@ if (WIN32)
     )
 endif()
 
+if (MSVC)
+    # Schaltet in MSVC auf statische Laufzeitbibliothek (/MT oder /MTd) um
+    set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+endif()
+
 file(GLOB_RECURSE SHADER_FILES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/GI-RadianceCascade/res/*")
 
 foreach(SHADER_PATH ${SHADER_FILES})
     file(RELATIVE_PATH REL_PATH "${CMAKE_SOURCE_DIR}/GI-RadianceCascade/res" ${SHADER_PATH})
 
     # WICHTIG: Zielpfad relativ zur Executable setzen
-    set(DEST_PATH "res/${REL_PATH}")
+    set(DEST_PATH "$<TARGET_FILE_DIR:GI-RadianceCascade>/res/${REL_PATH}")
 
     add_custom_command(
-            OUTPUT ${DEST_PATH}
-            COMMAND ${CMAKE_COMMAND} -E make_directory "/res" # Ordner sicherstellen
+			TARGET GI-RadianceCascade POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_BINARY_DIR}/res"
             COMMAND ${CMAKE_COMMAND} -E copy ${SHADER_PATH} ${DEST_PATH}
-            DEPENDS ${SHADER_PATH}
             COMMENT "Copying shader: ${REL_PATH}"
             COMMAND_EXPAND_LISTS # Erlaubt Generator Expressions in Commands
     )
     list(APPEND SHADER_DEST_FILES ${DEST_PATH})
 endforeach()
 
-add_custom_target(copy_shaders ALL DEPENDS ${SHADER_DEST_FILES})
-add_dependencies(GI-RadianceCascade copy_shaders)
