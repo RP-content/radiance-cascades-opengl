@@ -21,6 +21,7 @@ Diese Bachelorarbeit arbeitet die theoretischen Grundlagen der Methode auf (Rend
 ## Code
 
 Der vollständige Quellcode des Prototyps liegt unter [`/code`](code). Die Implementierung umfasst neben der eigentlichen Radiance-Cascades-Logik (`RadianceCascades2D`) eine vollständige, kleine Deferred-Rendering-Pipeline mit Szenengraph, Editor-UI (Outliner, Details-Panel) und einem integrierten CPU/GPU-Profiler.
+ Die Ansicht in der mitte kann mit Mausrad (Zoom) und Shift + mittlere Maustaste (Verschiebung) angepasst werden.
 
 ![Editor-Oberfläche mit Viewport, Outliner, Details-Panel und Logger](docs/images/editor-ui.png)
 
